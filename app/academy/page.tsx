@@ -3,12 +3,13 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import CoursePicker from "@/components/CoursePicker";
 import ContactForm from "@/components/ContactForm";
-import { allCourses } from "@/data/courses";
+import { allCourses, paymentOptions } from "@/data/courses";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Smartcore Academy",
   description: "Practical tech courses in software, data, cybersecurity, marketing and design, with expert tutors and a certificate on completion.",
+  alternates: { canonical: "/academy/" },
 };
 
 export default function AcademyPage() {
@@ -60,7 +61,7 @@ export default function AcademyPage() {
             <li>
               <span className="step-no">Step 3</span>
               <h3>Pay and start class</h3>
-              <p>[PAYMENT OPTIONS, E.G. INSTALMENTS]</p>
+              <p>{paymentOptions || "We'll confirm the fee and how to pay when you enrol."}</p>
             </li>
           </ol>
         </section>

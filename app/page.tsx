@@ -7,9 +7,22 @@ import { SocialIcon } from "@/components/Icons";
 import { services } from "@/data/services";
 import { allCourses, featuredCourses, lengthLabel } from "@/data/courses";
 import { site } from "@/data/site";
-import { clientLogos, featuredProject, projects, featuredReview, reviews } from "@/data/home";
+import { clientLogos, projects, reviews, type Project } from "@/data/home";
+
+function ProjectImage({ project, label }: { project: Project; label: string }) {
+  return project.image ? (
+    <img className="placeholder work-img" src={project.image} alt={project.name} />
+  ) : (
+    <div className="placeholder" aria-hidden="true">
+      {label}
+    </div>
+  );
+}
 
 export default function Home() {
+  const [featuredProject, ...moreProjects] = projects;
+  const [featuredReview, ...moreReviews] = reviews;
+
   return (
     <>
       <Hero
@@ -26,21 +39,23 @@ export default function Home() {
       </Hero>
 
       <main id="main">
-        {/* Trusted by */}
-        <section className="trusted" aria-labelledby="trusted-title">
-          <div className="wrap trusted__inner">
-            <h2 id="trusted-title" className="trusted__title">
-              Trusted by businesses and teams like these
-            </h2>
-            <ul className="logo-grid">
-              {clientLogos.map((c, i) => (
-                <li key={i}>{c.src ? <img src={c.src} alt={c.name} style={{ maxHeight: 40, width: "auto" }} /> : c.name}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {clientLogos.length > 0 && (
+          <section className="trusted" aria-labelledby="trusted-title">
+            <div className="wrap trusted__inner">
+              <h2 id="trusted-title" className="trusted__title">
+                Trusted by businesses and teams like these
+              </h2>
+              <ul className="logo-grid">
+                {clientLogos.map((c) => (
+                  <li key={c.name}>
+                    <img src={c.src} alt={c.name} style={{ maxHeight: 40, width: "auto" }} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
-        {/* Services */}
         <section id="services" className="wrap section">
           <div className="section-head">
             <h2 className="h2">What we do for businesses</h2>
@@ -57,56 +72,48 @@ export default function Home() {
               </div>
             ))}
             <div className="service-card service-card--soft">
-              <h3>Staff training</h3>
+              <h3>
+                <Link href="/academy/#teams" style={{ color: "inherit", textDecoration: "none" }}>
+                  Staff training
+                </Link>
+              </h3>
               <p>Smartcore Academy runs courses for company teams as well as individuals.</p>
             </div>
           </div>
         </section>
 
-        {/* Past work */}
-        <section id="work" className="dark">
-          <div className="wrap section">
-            <div className="section-head">
-              <h2 className="h2">Work we&apos;ve done</h2>
-              <p className="lede">A few recent projects for clients, from websites and apps to security and marketing.</p>
-            </div>
-            <div className="work-grid">
-              <article className="work-feature">
-                {featuredProject.image ? (
-                  <img className="placeholder" src={featuredProject.image} alt={featuredProject.name} style={{ objectFit: "cover", padding: 0 }} />
-                ) : (
-                  <div className="placeholder" role="img" aria-label="Project screenshot placeholder">
-                    [PROJECT SCREENSHOT]
+        {featuredProject && (
+          <section id="work" className="dark">
+            <div className="wrap section">
+              <div className="section-head">
+                <h2 className="h2">Work we&apos;ve done</h2>
+                <p className="lede">A few recent projects for clients, from websites and apps to security and marketing.</p>
+              </div>
+              <div className="work-grid">
+                <article className="work-feature">
+                  <ProjectImage project={featuredProject} label={featuredProject.service} />
+                  <div className="work-feature__text">
+                    <p className="tag">{featuredProject.service}</p>
+                    <h3>{featuredProject.name}</h3>
+                    <p className="client">{featuredProject.client}</p>
+                    <p>{featuredProject.result}</p>
                   </div>
-                )}
-                <div className="work-feature__text">
-                  <p className="tag">{featuredProject.service}</p>
-                  <h3>{featuredProject.name}</h3>
-                  <p className="client">{featuredProject.client}</p>
-                  <p>{featuredProject.result}</p>
-                </div>
-              </article>
-              {projects.map((p, i) => (
-                <article key={i} className="work-card">
-                  {p.image ? (
-                    <img className="placeholder" src={p.image} alt={p.name} style={{ objectFit: "cover", padding: 0 }} />
-                  ) : (
-                    <div className="placeholder" role="img" aria-label="Project image placeholder">
-                      [PROJECT IMAGE]
-                    </div>
-                  )}
-                  <p className="tag">{p.service}</p>
-                  <h3>{p.name}</h3>
-                  <p>
-                    {p.client}: {p.result}
-                  </p>
                 </article>
-              ))}
+                {moreProjects.map((p) => (
+                  <article key={p.name} className="work-card">
+                    <ProjectImage project={p} label={p.service} />
+                    <p className="tag">{p.service}</p>
+                    <h3>{p.name}</h3>
+                    <p>
+                      {p.client}: {p.result}
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        {/* Academy */}
         <section id="academy" className="tint">
           <div className="wrap section">
             <div className="section-head section-head--row">
@@ -138,38 +145,37 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Reviews */}
-        <section id="reviews" className="wrap section">
-          <div className="section-head">
-            <h2 className="h2">What clients and students say</h2>
-          </div>
-          <div className="review-grid">
-            <figure className="review review--feature">
-              <blockquote>“{featuredReview.quote}”</blockquote>
-              <figcaption>
-                <span className="avatar" role="img" aria-label="Client photo placeholder" />
-                <span>
-                  <span className="who" style={{ display: "block" }}>
-                    {featuredReview.name}
-                  </span>
-                  <span className="where">{featuredReview.detail}</span>
-                </span>
-              </figcaption>
-            </figure>
-            {reviews.map((r, i) => (
-              <figure key={i} className="review">
-                <blockquote>“{r.quote}”</blockquote>
+        {featuredReview && (
+          <section id="reviews" className="wrap section">
+            <div className="section-head">
+              <h2 className="h2">What clients and students say</h2>
+            </div>
+            <div className="review-grid">
+              <figure className="review review--feature">
+                <blockquote>“{featuredReview.quote}”</blockquote>
                 <figcaption>
-                  <span className="who">{r.name}</span>
-                  <span className="where">{r.detail}</span>
+                  <span>
+                    <span className="who" style={{ display: "block" }}>
+                      {featuredReview.name}
+                    </span>
+                    <span className="where">{featuredReview.detail}</span>
+                  </span>
                 </figcaption>
               </figure>
-            ))}
-          </div>
-        </section>
+              {moreReviews.map((r) => (
+                <figure key={r.name + r.quote.slice(0, 12)} className="review">
+                  <blockquote>“{r.quote}”</blockquote>
+                  <figcaption>
+                    <span className="who">{r.name}</span>
+                    <span className="where">{r.detail}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
-        {/* Social */}
-        <section id="social" className="tint">
+        <section id="social" className="social-section">
           <div className="wrap social">
             <div className="social__intro">
               <h2 className="h2">Follow Smartcore</h2>
@@ -178,7 +184,7 @@ export default function Home() {
             <ul className="social-grid">
               {site.socials.map((s) => (
                 <li key={s.label}>
-                  <a className="social-card" href={s.href || "#social"} {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <a className="social-card" href={s.href} target="_blank" rel="noopener noreferrer">
                     <SocialIcon name={s.label} />
                     <span>
                       <span className="label">{s.label}</span>
@@ -191,7 +197,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact */}
         <section id="contact" className="wrap section contact">
           <div className="contact-card">
             <img className="contact-card__mark" src="/mark-white.png" alt="" aria-hidden="true" />
@@ -201,19 +206,17 @@ export default function Home() {
                 {site.phone}
               </a>
               <a href={`mailto:${site.email}`}>{site.email}</a>
-              {site.socials
-                .filter((s) => s.href)
-                .map((s) => (
-                  <span key={s.label} className="soft">
-                    {s.label}: {s.handle}
-                  </span>
-                ))}
+              {site.socials.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.label}: {s.handle}
+                </a>
+              ))}
             </div>
           </div>
           <ContactForm
             idPrefix="home"
             selectLabel="What do you need?"
-            options={["A website, app or software", "Cybersecurity", "Digital marketing", "Software set-up", "IT advice", "An Academy course"]}
+            options={["A website, app or software", "Cybersecurity", "Digital marketing", "Software set-up", "IT advice", "An Academy course", "Staff training"]}
             submitLabel="Send message"
           />
         </section>

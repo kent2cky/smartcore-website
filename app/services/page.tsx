@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Services",
   description: "Software engineering, cybersecurity, digital marketing, software deployment and IT consultancy for businesses.",
+  alternates: { canonical: "/services/" },
 };
 
 export default function ServicesPage() {

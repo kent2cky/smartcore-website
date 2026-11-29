@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { allCourses, courseGroups, lengthLabel } from "@/data/courses";
+import { site } from "@/data/site";
 import WeekSquares from "./WeekSquares";
 
 export default function CoursePicker() {
   const [selected, setSelected] = useState(allCourses[0].name);
   const course = allCourses.find((c) => c.name === selected) ?? allCourses[0];
+  const hasTopics = !!course.topics && course.topics.length > 0;
 
   return (
     <>
@@ -52,23 +54,41 @@ export default function CoursePicker() {
             <dt>Fee</dt>
             <dd>{course.fee}</dd>
             <dt>Next start</dt>
-            <dd>[START DATE]</dd>
-            <dt>Class days</dt>
-            <dd>[DAYS AND TIMES]</dd>
+            <dd>{course.nextStart || "Ask us for the next intake"}</dd>
+            {course.schedule && (
+              <>
+                <dt>Class days</dt>
+                <dd>{course.schedule}</dd>
+              </>
+            )}
           </dl>
           <a className="btn btn--primary" href="#enrol" style={{ alignSelf: "flex-start", marginTop: 8 }}>
             Enrol in this course
           </a>
         </div>
         <div className="course-detail__learn">
-          <h4 style={{ fontSize: 18 }}>What you&apos;ll learn</h4>
-          <ul className="bullets">
-            <li>[TOPIC 1]</li>
-            <li>[TOPIC 2]</li>
-            <li>[TOPIC 3]</li>
-            <li>[TOPIC 4]</li>
-          </ul>
-          <p className="note">Certificate from Smartcore Academy on completion.</p>
+          {hasTopics ? (
+            <>
+              <h4 style={{ fontSize: 18 }}>What you&apos;ll learn</h4>
+              <ul className="bullets">
+                {course.topics!.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <>
+              <h4 style={{ fontSize: 18 }}>Want the full course outline?</h4>
+              <p style={{ color: "var(--body)" }}>
+                Call or WhatsApp us on{" "}
+                <a href={site.phoneHref} style={{ fontWeight: 700 }}>
+                  {site.phone}
+                </a>{" "}
+                and we&apos;ll walk you through what you&apos;ll learn, the class times and how to pay.
+              </p>
+            </>
+          )}
+          <p className="note">Practical classes, expert tutors and a Smartcore Academy certificate on completion.</p>
         </div>
       </div>
     </>

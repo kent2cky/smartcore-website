@@ -251,7 +251,7 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 .social__intro h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .social-grid { list-style: none; padding: 0; flex: 1.4 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 .social-card {
-  display: flex; align-items: center; gap: 16px; background: var(--white);
+  display: flex; align-items: center; gap: 16px; background: var(--tint);
   border-radius: var(--radius-md); padding: 22px 24px; text-decoration: none; color: var(--ink); min-height: 44px;
 }
 .social-card:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--lilac); }
@@ -271,7 +271,7 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 .contact-card h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .contact-card__lines { display: flex; flex-direction: column; gap: 12px; font-size: 19px; }
 .contact-card .phone { color: var(--white); font-weight: 700; font-size: 28px; text-decoration: none; }
-.contact-card a:not(.phone) { color: var(--lilac); }
+.contact-card a:not(.phone):not(.btn) { color: var(--lilac); }
 .contact-card .soft { color: var(--lilac); }
 .contact-band { justify-content: space-between; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 32px; padding: 56px 48px; }
 .contact-band__text { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
@@ -339,3 +339,10 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
   .contact-card, .contact-band, .callout, .course-detail, .review, .review--feature, .form--card, .audience { padding: 28px; }
   .social-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Added: images, form states, 404 ---------- */
+.work-img { object-fit: cover; padding: 0; width: 100%; }
+.form__error { color: #b3261e; font-weight: 600; }
+.btn[disabled] { opacity: 0.7; cursor: progress; }
+.not-found { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.social-section { border-top: 1px solid var(--line); }

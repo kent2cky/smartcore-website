@@ -9,7 +9,16 @@ export type Course = {
   fee: string;
   label?: string;
   featured?: boolean; // shown on the home page
+  // Optional details shown when someone picks the course on the Academy page.
+  // Anything left out is simply not shown.
+  nextStart?: string; // e.g. "12 January 2027"
+  schedule?: string; // e.g. "Mon, Wed, Fri · 10am–1pm"
+  topics?: string[]; // what students learn
 };
+
+// How students pay. Leave empty to show a general line instead.
+// Example: "Pay in full, or in two instalments."
+export const paymentOptions = "";
 
 export type CourseGroup = { title: string; courses: Course[] };
 

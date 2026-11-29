@@ -25,7 +25,7 @@ export const services: Service[] = [
       "Protection from hackers",
       "Fraud prevention",
       "Backup and protection against data loss",
-      "[SECURITY CHECK OR AUDIT, IF OFFERED]",
+      // Add "Security checks and audits" here if you offer them.
     ],
     accent: "primary",
   },

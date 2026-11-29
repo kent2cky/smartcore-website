@@ -11,19 +11,61 @@ type Props = {
   card?: boolean;
 };
 
-// No backend yet: submitting opens the visitor's email app with the
-// message filled in. Swap handleSubmit for a form service (Formspree,
-// Netlify Forms, an API route) when one is chosen.
+// Where form submissions go.
+// - If NEXT_PUBLIC_FORM_ENDPOINT is set (for example a Formspree form URL,
+//   https://formspree.io/f/xxxxxxx), the form posts there and shows a
+//   confirmation on the page.
+// - If it isn't set, submitting opens the visitor's email app with the
+//   message filled in, addressed to the email in data/site.ts.
+const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
 export default function ContactForm({ idPrefix, selectLabel, options, submitLabel, card = false }: Props) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [choice, setChoice] = useState(options[0]);
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const subject = `Website enquiry: ${choice}`;
-    const body = `Name: ${name}\nPhone / WhatsApp: ${phone}\n${selectLabel}: ${choice}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (!FORM_ENDPOINT) {
+      const body = `Name: ${name}\nPhone / WhatsApp: ${phone}\n${selectLabel}: ${choice}\n\n${message}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, phone, [selectLabel]: choice, message, _subject: subject }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+      setName("");
+      setPhone("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div className={`form ${card ? "form--card" : ""}`} role="status">
+        <h3 className="display" style={{ fontSize: 26 }}>
+          Thanks, we&apos;ve got your message
+        </h3>
+        <p className="form__hint" style={{ fontSize: 18 }}>
+          We&apos;ll call or WhatsApp you soon. If it&apos;s urgent, call {site.phone}.
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -44,8 +86,19 @@ export default function ContactForm({ idPrefix, selectLabel, options, submitLabe
           ))}
         </select>
       </div>
-      <button type="submit" className="btn btn--primary">
-        {submitLabel}
+      <div className="field">
+        <label htmlFor={`${idPrefix}-message`}>
+          Anything else? <span style={{ fontWeight: 400, color: "var(--muted)" }}>(optional)</span>
+        </label>
+        <textarea id={`${idPrefix}-message`} rows={3} value={message} onChange={(e) => setMessage(e.target.value)} />
+      </div>
+      {status === "error" && (
+        <p className="form__error" role="alert">
+          Your message didn&apos;t send. Check your connection and try again, or call us on {site.phone}.
+        </p>
+      )}
+      <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : submitLabel}
       </button>
     </form>
   );

@@ -1,47 +1,43 @@
-// Home page content that still needs real details.
-// Replace every [BRACKETED] value before going live.
+// Home page content that needs real details from Smartcore.
+//
+// Each section below only appears on the site once its list has at least
+// one entry, so the site can go live now and these sections switch on as
+// you add real clients, projects and reviews. Never add made-up reviews or
+// clients: only real ones, with their permission.
 
-export const clientLogos: { name: string; src?: string }[] = [
-  { name: "[CLIENT LOGO]" },
-  { name: "[CLIENT LOGO]" },
-  { name: "[CLIENT LOGO]" },
-  { name: "[CLIENT LOGO]" },
-  { name: "[CLIENT LOGO]" },
-  { name: "[CLIENT LOGO]" },
-];
+export type ClientLogo = {
+  name: string; // used as alt text
+  src: string; // put the file in /public/clients/ and use "/clients/file.png"
+};
+
+// Example: { name: "Acme Ltd", src: "/clients/acme.png" }
+export const clientLogos: ClientLogo[] = [];
 
 export type Project = {
   name: string;
   client: string;
-  service: string;
-  result: string;
-  image?: string; // put files in /public/work/ and reference as "/work/file.jpg"
+  service: string; // e.g. "IT & Software Engineering", "Cybersecurity"
+  result: string; // one or two sentences: what you did and what changed
+  image?: string; // put the file in /public/work/ and use "/work/file.jpg"
 };
 
-export const featuredProject: Project = {
-  name: "[PROJECT NAME]",
-  client: "[CLIENT NAME]",
-  service: "IT & Software Engineering",
-  result: "[WHAT WE BUILT AND WHAT CHANGED FOR THE CLIENT, IN ONE OR TWO SENTENCES]",
+// The first project is shown large; the rest as smaller cards.
+// Example:
+// {
+//   name: "Online ordering app",
+//   client: "Acme Foods",
+//   service: "IT & Software Engineering",
+//   result: "A web app that lets customers order and pay online.",
+//   image: "/work/acme.jpg",
+// }
+export const projects: Project[] = [];
+
+export type Review = {
+  quote: string; // the person's own words
+  name: string;
+  detail: string; // e.g. "CEO, Acme Ltd" or "Cybersecurity graduate"
 };
 
-export const projects: Project[] = [
-  { name: "[PROJECT NAME]", client: "[CLIENT NAME]", service: "Digital Marketing", result: "[ONE-LINE RESULT]" },
-  { name: "[PROJECT NAME]", client: "[CLIENT NAME]", service: "Cybersecurity", result: "[ONE-LINE RESULT]" },
-  { name: "[PROJECT NAME]", client: "[CLIENT NAME]", service: "Software Deployment", result: "[ONE-LINE RESULT]" },
-];
-
-export type Review = { quote: string; name: string; detail: string };
-
-export const featuredReview: Review = {
-  quote: "[A CLIENT'S REVIEW, IN THEIR OWN WORDS, TWO OR THREE SENTENCES]",
-  name: "[CLIENT NAME]",
-  detail: "[ROLE, BUSINESS NAME]",
-};
-
-export const reviews: Review[] = [
-  { quote: "[A STUDENT'S REVIEW OF THEIR ACADEMY COURSE]", name: "[STUDENT NAME]", detail: "[COURSE] graduate" },
-  { quote: "[A CLIENT'S REVIEW]", name: "[CLIENT NAME]", detail: "[BUSINESS NAME]" },
-  { quote: "[A STUDENT'S REVIEW]", name: "[STUDENT NAME]", detail: "[COURSE] graduate" },
-  { quote: "[A CLIENT'S REVIEW]", name: "[CLIENT NAME]", detail: "[BUSINESS NAME]" },
-];
+// The first review is shown large; the rest as smaller cards.
+// Example: { quote: "…", name: "Ada Obi", detail: "Software Development graduate" }
+export const reviews: Review[] = [];
