@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
 
 export default function NotFound() {
   return (
