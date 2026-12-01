@@ -55,8 +55,8 @@ export default function PrivacyPage() {
             and protects your personal data when you contact us. It takes effect on 1 December 2026.
           </p>
           <p>
-            It covers every channel you use to reach us: WhatsApp, Facebook Messenger, Instagram direct messages, email, and the chat widget on
-            our websites. We manage these conversations in our customer support platform at chat.smartcoreinfosys.com.
+            It covers every channel you use to reach us: WhatsApp, Facebook Messenger, Instagram direct messages, email, the chat widget on our
+            websites, and the contact and enrolment forms on our website. We manage these conversations in our customer support platform at chat.smartcoreinfosys.com.
           </p>
           <p>
             We are the data controller for this information. We process it in line with the Nigeria Data Protection Act 2023 (NDPA) and other
@@ -86,6 +86,10 @@ export default function PrivacyPage() {
             <li>
               <strong>Website chat details:</strong> if you use the chat widget, basic technical data such as your browser type and the page
               you were on.
+            </li>
+            <li>
+              <strong>Website form details:</strong> if you use a contact or enrolment form, your name, phone or WhatsApp number, the service
+              or course you are interested in, and any message you add.
             </li>
           </ul>
           <p>
@@ -152,6 +156,10 @@ export default function PrivacyPage() {
             .
           </p>
           <p>If an automated assistant answers you, we will make that clear, and you can always ask to speak to a person.</p>
+          <p>
+            <strong>Website forms.</strong> When you submit a contact or enrolment form on our website, it opens your own email app with your
+            details filled in, and you send them to us as an email. We then handle it like any other email to us, as described in this policy.
+          </p>
 
           <h2>5. Sharing, transfers, retention and security</h2>
           <p>
@@ -159,7 +167,7 @@ export default function PrivacyPage() {
             when the law or a valid court order requires it. We never sell or rent it.
           </p>
           <p>
-            <strong>International transfers.</strong> Some providers, including Meta and Brevo, process data outside Nigeria. Where this
+            <strong>International transfers.</strong> Some providers, including Meta and Resend, process data outside Nigeria. Where this
             happens, we rely on the safeguards the NDPA allows, such as the provider&apos;s contractual data protection commitments.
           </p>
           <p>
