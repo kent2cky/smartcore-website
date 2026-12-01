@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 
 export default function Footer() {
@@ -6,7 +7,8 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap">
         <p>© {new Date().getFullYear()} {site.name}</p>
-        <nav aria-label="Social media">
+        <nav aria-label="Footer">
+          <Link href="/privacy/">Privacy policy</Link>
           {live.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
               {s.label}
