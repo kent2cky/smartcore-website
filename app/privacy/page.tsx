@@ -33,26 +33,31 @@ const providers: [string, string, string][] = [
     "Our support inbox, where our team reads and replies to your messages",
     "All conversation data in section 2",
   ],
-  ["contabo.com", "Hosts our Chatwoot server", "Stored conversation data"],
-  ["resend.com", "Sends our emails and email newsletters", "Your name, email address, email content"],
   [
-    "AI assistance tools (where enabled)",
-    "Helps our team draft replies and answer common questions",
-    "Message content of the conversation being handled",
+    "Google (Gemini API)",
+    "Writes our automated assistant’s replies and helps route your chat to the right team",
+    "Your name, your email address if you have given it, and the text of recent messages in your chat",
   ],
+  ["Contabo", "Hosts the server that runs our support inbox and automated assistant", "Stored conversation data"],
+  [
+    "Cloudflare",
+    "Protects our websites and support platform and carries traffic to them",
+    "Data passing between you, our providers and our server, including IP addresses",
+  ],
+  ["Resend", "Sends our emails and email newsletters", "Your name, email address, email content"],
 ];
 
 export default function PrivacyPage() {
   return (
     <>
-      <Hero title="Privacy policy" lede="Effective 1 December 2026" contactHref="#contact" />
+      <Hero title="Privacy policy" lede="Effective 23 December 2026" contactHref="#contact" />
 
       <main id="main" className="wrap section">
         <article className="prose">
           <h2>1. Who we are and what this policy covers</h2>
           <p>
             This policy explains how Smartcore Infosys Ltd (&ldquo;Smartcore&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses
-            and protects your personal data when you contact us. It takes effect on 1 December 2026.
+            and protects your personal data when you contact us. It takes effect on 23 December 2026.
           </p>
           <p>
             It covers every channel you use to reach us: WhatsApp, Facebook Messenger, Instagram direct messages, email, the chat widget on our
@@ -61,6 +66,17 @@ export default function PrivacyPage() {
           <p>
             We are the data controller for this information. We process it in line with the Nigeria Data Protection Act 2023 (NDPA) and other
             applicable laws.
+          </p>
+          <p>
+            <strong>Businesses that use our platform.</strong> Other businesses can connect their own WhatsApp number to our platform,
+            Smartcore Connect. When you message one of them, that business is the data controller for your conversation. We store and process
+            it on their behalf and under their instructions, and each business can see only its own conversations. Contact that business first
+            about your data, or contact us and we will pass your request to them.
+          </p>
+          <p>
+            For each business that connects, we also hold its account details, its WhatsApp account and phone number identifiers, its message
+            templates, and the access token that lets our platform send and receive its messages. A business can disconnect at any time and ask
+            us to delete this data.
           </p>
           <p>
             <strong>Company details:</strong> Smartcore Infosys Ltd, {ADDRESS}. RC number: 8552535.
@@ -155,7 +171,12 @@ export default function PrivacyPage() {
             </a>
             .
           </p>
-          <p>If an automated assistant answers you, we will make that clear, and you can always ask to speak to a person.</p>
+          <p>
+            <strong>Automated assistant.</strong> An automated assistant may answer your messages first. It uses Google&rsquo;s Gemini API to
+            understand your message and write a reply, and it may save your name, email address and what you need to your contact record. It
+            tells you that it is automated, and you can ask to speak to a person at any time. We use the paid version of this service, under
+            which Google does not use your messages to improve its own products.
+          </p>
           <p>
             <strong>Website forms.</strong> When you submit a contact or enrolment form on our website, it opens your own email app with your
             details filled in, and you send them to us as an email. We then handle it like any other email to us, as described in this policy.
@@ -167,7 +188,7 @@ export default function PrivacyPage() {
             when the law or a valid court order requires it. We never sell or rent it.
           </p>
           <p>
-            <strong>International transfers.</strong> Some providers, including Meta and Resend, process data outside Nigeria. Where this
+            <strong>International transfers.</strong> Some providers, including Meta, Google, Contabo, Cloudflare and Resend, process data outside Nigeria. Where this
             happens, we rely on the safeguards the NDPA allows, such as the provider&apos;s contractual data protection commitments.
           </p>
           <p>
