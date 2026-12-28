@@ -375,3 +375,60 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
   .prose td:first-child { color: var(--ink); font-weight: 600; }
   .prose td:first-child::before { display: none; }
 }
+
+/* ---------- WhatsApp assistant setup (/connect) ---------- */
+.btn--ghost { background: transparent; color: var(--purple); border-color: var(--lilac); }
+.btn--ghost:hover { background: var(--tint); color: var(--purple-deep); }
+.setup-hero .hero__body { padding-top: 56px; padding-bottom: 64px; }
+.setup-hero .hero__title { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; overflow-wrap: anywhere; }
+.setup { display: grid; grid-template-columns: minmax(0, 760px); gap: 48px 80px; padding-top: 48px; padding-bottom: 96px; }
+.setup-steps { list-style: none; padding: 0; margin-bottom: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.setup-steps li { border-top: 4px solid var(--line); padding-top: 10px; font-size: 16px; line-height: 1.3; color: var(--muted); }
+.setup-steps .is-done, .setup-steps .is-now { border-color: var(--purple); }
+.setup-steps .is-now { color: var(--ink); font-weight: 700; }
+.setup-step { display: flex; flex-direction: column; gap: 28px; }
+.setup-step h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.2; outline: none; }
+.setup-step > p:not(.form__hint), .setup-step li { color: var(--body); }
+.setup-step > ul, .setup-step > ol { padding-left: 24px; }
+.setup-step > ul li, .setup-step > ol li { margin-bottom: 10px; }
+.setup-step li::marker { color: var(--purple); }
+.setup-step fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.setup-step legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.setup-step fieldset .btn { align-self: flex-start; }
+.setup-step .field { gap: 4px; }
+.setup-step .field input, .setup-step .field textarea { width: 100%; }
+.setup-step [aria-invalid="true"] { border-bottom-color: #b3261e; }
+.setup-row.field { flex-direction: row; align-items: flex-end; gap: 12px; }
+.setup-row.field input { flex: 1; min-width: 0; }
+.setup-remove {
+  font: inherit; font-size: 16px; font-weight: 600; color: var(--muted); background: none; border: 0;
+  min-height: 48px; padding: 0 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px;
+}
+.setup-remove:hover { color: var(--purple-deep); }
+.setup-team { background: var(--tint); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.setup-team .setup-remove { align-self: flex-start; padding: 0; }
+.setup-choice { position: relative; cursor: pointer; }
+.setup-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.setup-choice span { display: block; padding: 16px 20px; border: 2px solid var(--line); border-radius: var(--radius-md); color: var(--body); font-size: 16px; }
+.setup-choice strong { display: block; color: var(--ink); font-size: 18px; }
+.setup-choice:hover span { border-color: var(--lilac); }
+.setup-choice input:checked + span { border-color: var(--purple); background: var(--tint); }
+.setup-choice input:focus-visible + span { outline: 3px solid var(--lilac); outline-offset: 3px; }
+.setup-note { background: var(--tint); border-radius: var(--radius-md); padding: 16px 20px; overflow-wrap: anywhere; }
+.setup-note--error { background: #fceeee; color: #8c1d18; font-weight: 600; margin-top: 28px; }
+.setup-help { margin-top: 40px; font-size: 16px; color: var(--muted); }
+.setup-preview h3 { font-size: 17px; margin-bottom: 14px; }
+.setup-chat { background: var(--tint); border-radius: var(--radius-md); padding: 20px 16px; font-size: 16px; line-height: 1.45; }
+.setup-chat__in, .setup-chat__out { max-width: 88%; padding: 10px 14px; border-radius: 14px; overflow-wrap: anywhere; }
+.setup-chat__in { background: var(--purple); color: var(--white); width: fit-content; margin: 0 0 10px auto; border-bottom-right-radius: 4px; }
+.setup-chat__out { background: var(--white); border-bottom-left-radius: 4px; }
+.setup-chat ul { list-style: none; padding: 0; margin-top: 10px; }
+.setup-chat li { border-top: 1px solid var(--line); color: var(--purple); font-weight: 600; padding: 9px 0; }
+@media (min-width: 960px) {
+  .setup--preview { grid-template-columns: minmax(0, 760px) minmax(280px, 360px); }
+  .setup-preview { position: sticky; top: 28px; align-self: start; }
+}
+@media (max-width: 600px) {
+  .setup-steps li { font-size: 14px; }
+  .setup-step > .btn-row .btn { flex: 1 1 100%; }
+}
